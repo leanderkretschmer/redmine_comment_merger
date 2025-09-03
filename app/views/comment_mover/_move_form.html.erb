@@ -1,0 +1,63 @@
+<div id="move-comment-modal" class="modal" style="display: none;">
+  <div class="modal-content">
+    <div class="modal-header">
+      <h3><%= l(:label_move_comment) %></h3>
+      <span class="close" onclick="closeMoveCommentModal()">&times;</span>
+    </div>
+    
+    <div class="modal-body">
+      <%= form_with url: move_comment_path(@project, @issue, @journal), 
+                    method: :post, 
+                    remote: true, 
+                    id: 'move-comment-form',
+                    class: 'move-comment-form' do |f| %>
+        
+        <div class="form-group">
+          <label for="target_issue_id"><%= l(:label_target_issue_id) %>:</label>
+          <%= f.number_field :target_issue_id, 
+                            id: 'target_issue_id',
+                            class: 'form-control',
+                            placeholder: l(:placeholder_enter_issue_id),
+                            required: true,
+                            min: 1 %>
+          <small class="help-text"><%= l(:help_text_target_issue) %></small>
+        </div>
+        
+        <div class="form-group">
+          <div class="comment-preview">
+            <strong><%= l(:label_comment_to_move) %>:</strong>
+            <div class="comment-content">
+              <%= simple_format(h(@journal.notes)) %>
+            </div>
+            <div class="comment-meta">
+              <small>
+                <%= l(:text_comment_by_user_on_date, 
+                      :user => @journal.user.name, 
+                      :date => format_time(@journal.created_on)) %>
+              </small>
+            </div>
+          </div>
+        </div>
+        
+        <div class="form-group warning-box">
+          <div class="warning-icon">⚠️</div>
+          <div class="warning-text">
+            <strong><%= l(:warning_move_comment) %></strong><br>
+            <%= l(:warning_move_comment_description) %>
+          </div>
+        </div>
+        
+        <div class="form-actions">
+          <%= f.submit l(:button_move_comment), 
+                      class: 'btn btn-primary',
+                      id: 'move-comment-submit' %>
+          <button type="button" class="btn btn-secondary" onclick="closeMoveCommentModal()">
+            <%= l(:button_cancel) %>
+          </button>
+        </div>
+      <% end %>
+    </div>
+  </div>
+</div>
+
+<div id="move-comment-overlay" class="modal-overlay" style="display: none;" onclick="closeMoveCommentModal()"></div>

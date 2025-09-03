@@ -1,0 +1,49 @@
+de:
+  # Labels
+  label_move_comment: "Kommentar verschieben"
+  label_target_issue_id: "Ziel-Ticket-ID"
+  label_comment_to_move: "Zu verschiebender Kommentar"
+  
+  # Buttons
+  button_move_comment: "Kommentar verschieben"
+  button_cancel: "Abbrechen"
+  
+  # Placeholders
+  placeholder_enter_issue_id: "Ticket-ID eingeben"
+  
+  # Help texts
+  help_text_target_issue: "Geben Sie die ID des Tickets ein, zu dem der Kommentar verschoben werden soll."
+  
+  # Warnings
+  warning_move_comment: "Achtung!"
+  warning_move_comment_description: "Der Kommentar wird zu dem angegebenen Ticket verschoben. Diese Aktion kann nicht rückgängig gemacht werden."
+  
+  # Success/Error messages
+  notice_journal_moved_successfully: "Kommentar wurde erfolgreich zu Ticket #%{issue_id} verschoben."
+  error_issue_not_found: "Ziel-Ticket wurde nicht gefunden."
+  error_journal_move_failed: "Fehler beim Verschieben des Kommentars."
+  error_only_comments_can_be_moved: "Nur Kommentare können verschoben werden, nicht Änderungshistorien."
+  error_journal_not_found: "Kommentar nicht gefunden."
+  error_journal_already_moved: "Dieser Kommentar wurde bereits verschoben."
+  error_target_issue_not_visible: "Ziel-Ticket ist nicht sichtbar."
+  error_cannot_move_to_closed_issue: "Kommentare können nicht zu geschlossenen Tickets verschoben werden."
+  error_cannot_move_to_same_issue: "Kommentar kann nicht zum gleichen Ticket verschoben werden."
+  error_user_not_authenticated: "Benutzer nicht authentifiziert."
+  error_not_authorized_to_move_comments: "Keine Berechtigung zum Verschieben von Kommentaren."
+  error_not_authorized_to_add_notes_to_target: "Keine Berechtigung zum Hinzufügen von Notizen im Ziel-Projekt."
+  error_not_authorized_to_move_this_comment: "Keine Berechtigung zum Verschieben dieses Kommentars."
+  error_rate_limit_exceeded: "Zu viele Verschiebungen in kurzer Zeit. Bitte warten Sie."
+  error_comment_too_old: "Kommentar ist zu alt zum Verschieben."
+  
+  # Text snippets
+  text_moved_from_issue: "Verschoben von Ticket #%{issue_id}"
+  text_comment_moved_to_issue: "Kommentar verschoben zu Ticket #%{issue_id}"
+  text_by_user: "von %{user}"
+  text_on_date: "am %{date}"
+  text_comment_by_user_on_date: "Von %{user} am %{date}"
+  
+  # Menu items
+  menu_move_comment: "Kommentar verschieben"
+  
+  # Permissions
+  permission_move_journal_entries: "Kommentare verschieben"

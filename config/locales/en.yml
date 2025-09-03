@@ -1,0 +1,49 @@
+en:
+  # Labels
+  label_move_comment: "Move Comment"
+  label_target_issue_id: "Target Issue ID"
+  label_comment_to_move: "Comment to move"
+  
+  # Buttons
+  button_move_comment: "Move Comment"
+  button_cancel: "Cancel"
+  
+  # Placeholders
+  placeholder_enter_issue_id: "Enter issue ID"
+  
+  # Help texts
+  help_text_target_issue: "Enter the ID of the issue where you want to move this comment."
+  
+  # Warnings
+  warning_move_comment: "Warning!"
+  warning_move_comment_description: "The comment will be moved to the specified issue. This action cannot be undone."
+  
+  # Success/Error messages
+  notice_journal_moved_successfully: "Comment was successfully moved to issue #%{issue_id}."
+  error_issue_not_found: "Target issue not found."
+  error_journal_move_failed: "Error moving comment."
+  error_only_comments_can_be_moved: "Only comments can be moved, not change histories."
+  error_journal_not_found: "Comment not found."
+  error_journal_already_moved: "This comment has already been moved."
+  error_target_issue_not_visible: "Target issue is not visible."
+  error_cannot_move_to_closed_issue: "Comments cannot be moved to closed issues."
+  error_cannot_move_to_same_issue: "Comment cannot be moved to the same issue."
+  error_user_not_authenticated: "User not authenticated."
+  error_not_authorized_to_move_comments: "Not authorized to move comments."
+  error_not_authorized_to_add_notes_to_target: "Not authorized to add notes to target project."
+  error_not_authorized_to_move_this_comment: "Not authorized to move this comment."
+  error_rate_limit_exceeded: "Too many moves in a short time. Please wait."
+  error_comment_too_old: "Comment is too old to move."
+  
+  # Text snippets
+  text_moved_from_issue: "Moved from issue #%{issue_id}"
+  text_comment_moved_to_issue: "Comment moved to issue #%{issue_id}"
+  text_by_user: "by %{user}"
+  text_on_date: "on %{date}"
+  text_comment_by_user_on_date: "By %{user} on %{date}"
+  
+  # Menu items
+  menu_move_comment: "Move comment"
+  
+  # Permissions
+  permission_move_journal_entries: "Move comments"
