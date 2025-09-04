@@ -2,7 +2,17 @@ module RedmineCommentMerger
   module Hooks
     class ViewHooks < Redmine::Hook::ViewListener
       # Hook für das Issue-Detail-View um JavaScript und CSS einzubinden
-      def view_issues_show_description_bottom(context = {})
+      def view_layouts_base_html_head(context = {})
+        # Nur auf Issue-Seiten laden
+        return '' unless context[:controller] && context[:controller].controller_name == 'issues'
+        
+        # JavaScript und CSS einbinden
+        javascript_include_tag('comment_mover', :plugin => 'redmine_comment_merger') +
+        stylesheet_link_tag('comment_mover', :plugin => 'redmine_comment_merger')
+      end
+      
+      # Hook für das Modal und JavaScript am Ende der Seite
+      def view_issues_show_details_bottom(context = {})
         return '' unless context[:issue]
         
         issue = context[:issue]
@@ -11,13 +21,11 @@ module RedmineCommentMerger
         # Prüfen ob Benutzer Berechtigung hat
         return '' unless User.current.allowed_to?(:move_journal_entries, project)
         
-        # JavaScript und CSS einbinden
-        javascript_include_tag('comment_mover', :plugin => 'redmine_comment_merger') +
-        stylesheet_link_tag('comment_mover', :plugin => 'redmine_comment_merger') +
-        render_move_comment_modal(issue, project)
+        # Modal und JavaScript für alle Journals hinzufügen
+        render_move_comment_modal(issue, project) + render_journal_buttons_script(issue)
       end
       
-      # Hook für Journal-Einträge um das Kontext-Menü hinzuzufügen
+      # Alternative: Hook für einzelne Journal-Einträge
       def view_issues_history_journal_bottom(context = {})
         return '' unless context[:journal]
         
@@ -29,8 +37,8 @@ module RedmineCommentMerger
         # Berechtigung prüfen
         return '' unless User.current.allowed_to?(:move_journal_entries, journal.journalized.project)
         
-        # Kontext-Menü rendern
-        render_journal_context_menu(journal)
+        # Move-Button rendern
+        render_journal_move_button(journal)
       end
       
       private
@@ -92,7 +100,7 @@ module RedmineCommentMerger
         HTML
       end
       
-      def render_journal_context_menu(journal)
+      def render_journal_move_button(journal)
         return '' unless can_move_journal?(journal)
         
         <<-HTML.html_safe
@@ -103,6 +111,38 @@ module RedmineCommentMerger
             <i class="icon icon-move"></i>
           </button>
         </div>
+        HTML
+      end
+      
+      def render_journal_buttons_script(issue)
+        <<-HTML.html_safe
+        <script type="text/javascript">
+          $(document).ready(function() {
+            // Buttons zu allen Journal-Einträgen hinzufügen
+            $('.journal').each(function() {
+              var journalElement = $(this);
+              var journalId = journalElement.attr('id');
+              
+              if (journalId && journalId.match(/change-\d+/)) {
+                var id = journalId.replace('change-', '');
+                var notesElement = journalElement.find('.wiki');
+                
+                if (notesElement.length > 0 && notesElement.text().trim() !== '') {
+                  var buttonHtml = '<div class="journal-move-button">' +
+                    '<button type="button" class="move-comment-btn" ' +
+                    'onclick="showMoveCommentModal(' + id + ', #{issue.id}, \'#{issue.project.identifier}\', \'\', \'\', \'\'); return false;" ' +
+                    'title="#{l(:menu_move_comment)}">' +
+                    '<i class="icon icon-move"></i>' +
+                    '</button>' +
+                    '</div>';
+                  
+                  journalElement.css('position', 'relative');
+                  journalElement.append(buttonHtml);
+                }
+              }
+            });
+          });
+        </script>
         HTML
       end
       
