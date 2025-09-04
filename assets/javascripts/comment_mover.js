@@ -25,12 +25,7 @@ function initializeCommentMover() {
     }
   });
   
-  // Event Listener für Klicks außerhalb der Kontext-Menüs
-  $(document).on('click', function(e) {
-    if (!$(e.target).closest('.journal-context-menu').length) {
-      $('.context-menu-dropdown').hide();
-    }
-  });
+  // Keine zusätzlichen Event Listener für Kontext-Menüs mehr nötig
 }
 
 // Zeigt das Modal zum Verschieben eines Kommentars
@@ -136,18 +131,7 @@ function submitMoveComment() {
 }
 
 // Zeigt/versteckt das Kontext-Menü für ein Journal
-function toggleJournalContextMenu(journalId) {
-  var menu = $('#journal-context-menu-' + journalId);
-  var isVisible = menu.is(':visible');
-  
-  // Alle anderen Menüs schließen
-  $('.context-menu-dropdown').hide();
-  
-  // Aktuelles Menü umschalten
-  if (!isVisible) {
-    menu.show();
-  }
-}
+// Kontext-Menü Funktion nicht mehr benötigt - direkter Button wird verwendet
 
 // Hilfsfunktionen
 function formatCommentText(text) {

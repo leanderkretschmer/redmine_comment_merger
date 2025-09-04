@@ -6,6 +6,7 @@ en:
   
   # Buttons
   button_move_comment: "Move Comment"
+  button_move: "Move"
   button_cancel: "Cancel"
   
   # Placeholders

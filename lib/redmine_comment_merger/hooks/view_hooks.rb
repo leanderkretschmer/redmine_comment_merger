@@ -96,20 +96,12 @@ module RedmineCommentMerger
         return '' unless can_move_journal?(journal)
         
         <<-HTML.html_safe
-        <div class="journal-context-menu" style="float: right; margin-top: -20px;">
-          <div class="context-menu-trigger" onclick="toggleJournalContextMenu(#{journal.id})" title="#{l(:label_actions)}">
-            <span class="context-menu-dots">⋮</span>
-          </div>
-          <div class="context-menu-dropdown" id="journal-context-menu-#{journal.id}" style="display: none;">
-            <ul class="context-menu-list">
-              <li>
-                <a href="#" class="context-menu-item move-comment-link" 
-                   onclick="showMoveCommentModal(#{journal.id}, #{journal.journalized.id}, '#{journal.journalized.project.identifier}', '#{escape_javascript(journal.notes)}', '#{journal.user.name}', '#{format_time(journal.created_on)}'); return false;">
-                  #{l(:menu_move_comment)}
-                </a>
-              </li>
-            </ul>
-          </div>
+        <div class="journal-move-button" style="float: right; margin-top: -20px;">
+          <button type="button" class="btn btn-sm btn-outline-primary move-comment-btn" 
+                  onclick="showMoveCommentModal(#{journal.id}, #{journal.journalized.id}, '#{journal.journalized.project.identifier}', '#{escape_javascript(journal.notes)}', '#{journal.user.name}', '#{format_time(journal.created_on)}'); return false;"
+                  title="#{l(:menu_move_comment)}">
+            <i class="icon icon-move"></i> #{l(:button_move)}
+          </button>
         </div>
         HTML
       end
