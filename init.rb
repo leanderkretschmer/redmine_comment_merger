@@ -36,6 +36,3 @@ Rails.configuration.to_prepare do
   # View Hooks registrieren
   require_dependency 'redmine_comment_merger/hooks/view_hooks'
 end
-
-# Zusätzliche Lokalisierungsdateien laden
-require 'redmine_comment_merger/hooks/view_hooks'
