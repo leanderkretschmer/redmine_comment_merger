@@ -96,11 +96,11 @@ module RedmineCommentMerger
         return '' unless can_move_journal?(journal)
         
         <<-HTML.html_safe
-        <div class="journal-move-button" style="float: right; margin-top: -20px;">
-          <button type="button" class="btn btn-sm btn-outline-primary move-comment-btn" 
+        <div class="journal-move-button">
+          <button type="button" class="move-comment-btn" 
                   onclick="showMoveCommentModal(#{journal.id}, #{journal.journalized.id}, '#{journal.journalized.project.identifier}', '#{escape_javascript(journal.notes)}', '#{journal.user.name}', '#{format_time(journal.created_on)}'); return false;"
                   title="#{l(:menu_move_comment)}">
-            <i class="icon icon-move"></i> #{l(:button_move)}
+            <i class="icon icon-move"></i>
           </button>
         </div>
         HTML

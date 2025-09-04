@@ -193,22 +193,28 @@
 
 /* Journal Move Button */
 .journal-move-button {
-  display: inline-block;
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
 }
 
 .move-comment-btn {
   background-color: #fff;
   border: 1px solid #007bff;
   color: #007bff;
-  padding: 4px 8px;
-  font-size: 12px;
-  border-radius: 4px;
+  padding: 6px;
+  font-size: 14px;
+  border-radius: 50%;
   cursor: pointer;
   transition: all 0.2s ease;
   text-decoration: none;
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
 
 .move-comment-btn:hover {
@@ -216,6 +222,7 @@
   color: #fff;
   text-decoration: none;
   border-color: #0056b3;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
 }
 
 .move-comment-btn:focus {
@@ -224,7 +231,13 @@
 }
 
 .move-comment-btn .icon {
-  font-size: 11px;
+  font-size: 12px;
+  line-height: 1;
+}
+
+/* Journal Container Positioning */
+.journal {
+  position: relative;
 }
 
 /* Journal Move Notice */
@@ -283,7 +296,14 @@
   }
   
   .journal-move-button {
-    margin-top: 5px;
+    position: static;
+    display: block;
+    text-align: center;
+    margin: 10px 0;
+  }
+  
+  .move-comment-btn {
+    position: relative;
   }
 }
 
